@@ -22,5 +22,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ObsidianAnnounce
-          path: target/ObsidianAnnounce-1.0.0.jar
+          path: target/ObsidianAnnounce-1.0.1.jar
           if-no-files-found: error
