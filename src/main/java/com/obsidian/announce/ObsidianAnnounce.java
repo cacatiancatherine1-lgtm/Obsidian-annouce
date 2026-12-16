@@ -8,6 +8,7 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
+
 import java.time.Duration;
 
 public final class ObsidianAnnounce extends JavaPlugin {
@@ -62,15 +63,21 @@ public final class ObsidianAnnounce extends JavaPlugin {
             sender.sendMessage(Component.text("Usage: /announce <message>"));
             return true;
         }
+
         Component title = gradient(titleText);
         Component subtitle = gradient(String.join(" ", args));
-        Component chat = title.append(Component.text(" » ")).append(subtitle);
-        Title.Times times = Title.Times.times(Duration.ofMillis(fadeIn * 50L),
-                Duration.ofMillis(stay * 50L), Duration.ofMillis(fadeOut * 50L));
+        Component chat = title.append(Component.newline()).append(subtitle);
+        Title.Times times = Title.Times.times(
+                Duration.ofMillis(fadeIn * 50L),
+                Duration.ofMillis(stay * 50L),
+                Duration.ofMillis(fadeOut * 50L)
+        );
+
         for (Player player : Bukkit.getOnlinePlayers()) {
             player.sendMessage(chat);
             player.showTitle(Title.title(title, subtitle, times));
         }
+
         sender.sendMessage(Component.text("Announcement sent."));
         return true;
     }
