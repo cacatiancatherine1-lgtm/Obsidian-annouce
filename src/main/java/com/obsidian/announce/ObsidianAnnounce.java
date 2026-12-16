@@ -86,7 +86,7 @@ public final class ObsidianAnnounce extends JavaPlugin {
         Component brand = gradient(titleText);
         Component message = Component.text(String.join(" ", args));
         Component chat = brand.append(Component.newline()).append(message);
-        Title screenTitle = Title.title(brand, Component.empty(), titleTimes);
+        Title screenTitle = Title.title(brand, message, titleTimes);
 
         int recipients = 0;
         for (Player player : Bukkit.getOnlinePlayers()) {
