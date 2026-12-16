@@ -80,15 +80,15 @@ public final class ObsidianAnnounce extends JavaPlugin {
         Component message = Component.text(announcementText);
         Component byline = Component.text("✦ by: " + announcer.getName() + " ✦");
 
-        // Chat order: server title, the exact custom message, then the announcer.
+        // Chat supports separate lines and preserves the exact custom message.
         Component chat = brand.append(Component.newline())
                 .append(message)
                 .append(Component.newline())
                 .append(byline);
 
-        // Keep the custom message alone in the subtitle. Some Bedrock/Geyser
-        // clients collapse newline characters inside title components.
-        // Put the byline in the action bar so it remains visually separate.
+        // Minecraft title overlays only provide a title and one subtitle.
+        // Keep the message in the subtitle and show the byline separately
+        // in the action bar so Bedrock/Geyser does not collapse both together.
         Title screenTitle = Title.title(brand, message, titleTimes);
 
         for (Player player : Bukkit.getOnlinePlayers()) {
