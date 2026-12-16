@@ -80,11 +80,9 @@ public final class ObsidianAnnounce extends JavaPlugin {
         Component message = Component.text(announcementText);
         Component byline = Component.text("✦ by: " + announcer.getName() + " ✦");
 
-        // Chat supports separate lines and preserves the exact custom message.
-        Component chat = brand.append(Component.newline())
-                .append(message)
-                .append(Component.newline())
-                .append(byline);
+        // Send each chat line separately so the brand, custom message,
+        // and announcer attribution are always visible as distinct lines.
+        // This changes chat output only; the screen title remains untouched.
 
         // Minecraft title overlays only provide a title and one subtitle.
         // Keep the message in the subtitle and show the byline separately
@@ -92,7 +90,9 @@ public final class ObsidianAnnounce extends JavaPlugin {
         Title screenTitle = Title.title(brand, message, titleTimes);
 
         for (Player player : Bukkit.getOnlinePlayers()) {
-            player.sendMessage(chat);
+            player.sendMessage(brand);
+            player.sendMessage(message);
+            player.sendMessage(byline);
             player.showTitle(screenTitle);
             player.sendActionBar(byline);
         }
