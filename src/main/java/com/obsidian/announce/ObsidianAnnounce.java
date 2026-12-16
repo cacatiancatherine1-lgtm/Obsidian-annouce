@@ -77,15 +77,17 @@ public final class ObsidianAnnounce extends JavaPlugin {
 
     private void broadcastAnnouncement(Player announcer, String announcementText) {
         Component brand = gradient(titleText);
-        Component byline = Component.text("Announced by: " + announcer.getName());
         Component message = Component.text(announcementText);
+        Component byline = Component.text("✦ by: " + announcer.getName() + " ✦");
 
+        // Chat order: server title, the exact custom message, then the announcer.
         Component chat = brand.append(Component.newline())
-                .append(byline)
+                .append(message)
                 .append(Component.newline())
-                .append(message);
+                .append(byline);
 
-        Component subtitle = byline.append(Component.newline()).append(message);
+        // The title is the brand; the subtitle carries the message first and byline second.
+        Component subtitle = message.append(Component.newline()).append(byline);
         Title screenTitle = Title.title(brand, subtitle, titleTimes);
 
         for (Player player : Bukkit.getOnlinePlayers()) {
