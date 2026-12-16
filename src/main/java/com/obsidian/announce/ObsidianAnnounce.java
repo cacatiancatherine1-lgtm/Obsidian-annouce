@@ -2,16 +2,20 @@ package com.obsidian.announce;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.time.Duration;
+
 public final class ObsidianAnnounce extends JavaPlugin {
     private String titleText;
     private TextColor startColor;
     private TextColor endColor;
+    private Title.Times titleTimes;
 
     @Override
     public void onEnable() {
@@ -19,6 +23,15 @@ public final class ObsidianAnnounce extends JavaPlugin {
         titleText = getConfig().getString("title", "ᴏʙsɪᴅɪᴀɴ");
         startColor = parseColor(getConfig().getString("gradient.start", "#AD22CA"), TextColor.color(0xAD22CA));
         endColor = parseColor(getConfig().getString("gradient.end", "#DB46FA"), TextColor.color(0xDB46FA));
+
+        long fadeIn = Math.max(0, getConfig().getLong("title-times.fade-in", 10));
+        long stay = Math.max(1, getConfig().getLong("title-times.stay", 60));
+        long fadeOut = Math.max(0, getConfig().getLong("title-times.fade-out", 20));
+        titleTimes = Title.Times.times(
+                Duration.ofMillis(fadeIn * 50),
+                Duration.ofMillis(stay * 50),
+                Duration.ofMillis(fadeOut * 50)
+        );
 
         if (getCommand("announce") == null) {
             getLogger().severe("Command 'announce' is missing from plugin.yml. Disabling plugin.");
@@ -73,13 +86,12 @@ public final class ObsidianAnnounce extends JavaPlugin {
         Component brand = gradient(titleText);
         Component message = Component.text(String.join(" ", args));
         Component chat = brand.append(Component.newline()).append(message);
-        Component screen = brand.append(Component.text("  •  ")).append(message);
+        Title screenTitle = Title.title(brand, Component.empty(), titleTimes);
 
         int recipients = 0;
         for (Player player : Bukkit.getOnlinePlayers()) {
             player.sendMessage(chat);
-            // Action bar is compact; unlike a Minecraft title, its font is not oversized.
-            player.sendActionBar(screen);
+            player.showTitle(screenTitle);
             recipients++;
         }
 
