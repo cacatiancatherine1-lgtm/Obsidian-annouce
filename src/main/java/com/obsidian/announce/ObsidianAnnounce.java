@@ -76,23 +76,28 @@ public final class ObsidianAnnounce extends JavaPlugin {
     }
 
     private void broadcastAnnouncement(Player announcer, String announcementText) {
-        Component brand = gradient(titleText);
-        Component message = Component.text(announcementText);
-        Component byline = Component.text("✦ by: " + announcer.getName() + " ✦");
+        Component brand = gradient("✦ OBSIDIAN SMP ✦");
+        Component leftLine = gradient("━━ ✦ ");
+        Component message = Component.text(announcementText, TextColor.color(0xFFFFFF))
+                .decorate(TextDecoration.BOLD);
+        Component rightLine = gradient(" ✦ ━━");
+        Component messageLine = leftLine.append(message).append(rightLine);
+        Component byline = gradient("✦ by: " + announcer.getName() + " ✦");
 
-        // Send each chat line separately so the brand, custom message,
-        // and announcer attribution are always visible as distinct lines.
-        // This changes chat output only; the screen title remains untouched.
-
-        // Minecraft title overlays only provide a title and one subtitle.
-        // Keep the message in the subtitle and show the byline separately
-        // in the action bar so Bedrock/Geyser does not collapse both together.
-        Title screenTitle = Title.title(brand, message, titleTimes);
+        // Chat layout only: header, decorated announcement, byline, then
+        // a blank line for breathing room. The screen title is unchanged.
+        Title screenTitle = Title.title(
+                gradient(titleText),
+                Component.text(announcementText),
+                titleTimes
+        );
 
         for (Player player : Bukkit.getOnlinePlayers()) {
+            player.sendMessage(Component.empty());
             player.sendMessage(brand);
-            player.sendMessage(message);
+            player.sendMessage(messageLine);
             player.sendMessage(byline);
+            player.sendMessage(Component.empty());
             player.showTitle(screenTitle);
             player.sendActionBar(byline);
         }
