@@ -7,6 +7,11 @@ import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.conversations.Conversation;
+import org.bukkit.conversations.ConversationAbandonedEvent;
+import org.bukkit.conversations.ConversationFactory;
+import org.bukkit.conversations.Prompt;
+import org.bukkit.conversations.StringPrompt;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -70,6 +75,25 @@ public final class ObsidianAnnounce extends JavaPlugin {
         return result;
     }
 
+    private void broadcastAnnouncement(Player announcer, String announcementText) {
+        Component brand = gradient(titleText);
+        Component byline = Component.text("Announced by: " + announcer.getName());
+        Component message = Component.text(announcementText);
+
+        Component chat = brand.append(Component.newline())
+                .append(byline)
+                .append(Component.newline())
+                .append(message);
+
+        Component subtitle = byline.append(Component.newline()).append(message);
+        Title screenTitle = Title.title(brand, subtitle, titleTimes);
+
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            player.sendMessage(chat);
+            player.showTitle(screenTitle);
+        }
+    }
+
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!command.getName().equalsIgnoreCase("announce")) return false;
@@ -79,21 +103,44 @@ public final class ObsidianAnnounce extends JavaPlugin {
             return true;
         }
 
-        if (args.length == 0) {
-            sender.sendMessage(Component.text("Usage: /announce <message>"));
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage(Component.text("This command must be started by an in-game player."));
             return true;
         }
 
-        String announcementText = String.join(" ", args);
-        Component brand = gradient(titleText);
-        Component message = Component.text(announcementText);
-        Component chat = brand.append(Component.newline()).append(message);
-        Title screenTitle = Title.title(brand, message, titleTimes);
-
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            player.sendMessage(chat);
-            player.showTitle(screenTitle);
+        if (args.length > 0) {
+            broadcastAnnouncement(player, String.join(" ", args));
+            return true;
         }
+
+        sender.sendMessage(Component.text("Type your announcement in chat. You have 60 seconds."));
+        Conversation conversation = new ConversationFactory(this)
+                .withFirstPrompt(new StringPrompt() {
+                    @Override
+                    public String getPromptText(org.bukkit.conversations.ConversationContext context) {
+                        return "Type your announcement:";
+                    }
+
+                    @Override
+                    public Prompt acceptInput(org.bukkit.conversations.ConversationContext context, String input) {
+                        if (input == null || input.isBlank()) {
+                            context.getForWhom().sendRawMessage("Announcement cancelled: message cannot be empty.");
+                            return END_OF_CONVERSATION;
+                        }
+                        Player announcer = (Player) context.getForWhom();
+                        broadcastAnnouncement(announcer, input.trim());
+                        return END_OF_CONVERSATION;
+                    }
+                })
+                .withLocalEcho(false)
+                .withTimeout(60)
+                .addConversationAbandonedListener((ConversationAbandonedEvent event) -> {
+                    if (!event.gracefulExit()) {
+                        event.getContext().getForWhom().sendRawMessage("Announcement prompt expired.");
+                    }
+                })
+                .buildConversation(player);
+        conversation.begin();
         return true;
     }
 }
