@@ -1,8 +1,8 @@
 name: ObsidianAnnounce
-version: 1.0.0
+version: 1.0.1
 main: com.obsidian.announce.ObsidianAnnounce
 api-version: '26.3'
-description: Purple gradient announcements for Leaf 26.3 with Geyser client support.
+description: Compact purple-gradient announcements for Leaf 26.3 with Geyser client support.
 author: Obsidian
 softdepend:
   - Geyser-Spigot
