@@ -79,8 +79,14 @@ public final class ObsidianAnnounce extends JavaPlugin {
             return true;
         }
 
+        if (args.length == 0) {
+            sender.sendMessage(Component.text("Usage: /announce <message>"));
+            return true;
+        }
+
+        String announcementText = String.join(" ", args);
         Component brand = gradient(titleText);
-        Component message = Component.text("Welcome to Obsidian SMP!");
+        Component message = Component.text(announcementText);
         Component chat = brand.append(Component.newline()).append(message);
         Title screenTitle = Title.title(brand, message, titleTimes);
 
