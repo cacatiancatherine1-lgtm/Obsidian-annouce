@@ -80,7 +80,7 @@ public final class ObsidianAnnounce extends JavaPlugin {
         }
 
         Component brand = gradient(titleText);
-        Component message = Component.text("✨ Welcome to Obsidian SMP! ✨");
+        Component message = Component.text("Welcome to Obsidian SMP!");
         Component chat = brand.append(Component.newline()).append(message);
         Title screenTitle = Title.title(brand, message, titleTimes);
 
