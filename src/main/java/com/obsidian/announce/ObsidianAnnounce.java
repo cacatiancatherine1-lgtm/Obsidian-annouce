@@ -2,6 +2,7 @@ package com.obsidian.announce;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -64,7 +65,7 @@ public final class ObsidianAnnounce extends JavaPlugin {
             result = result.append(Component.text(
                     new String(Character.toChars(cp)),
                     TextColor.color(red, green, blue)
-            ));
+            ).decorate(TextDecoration.BOLD));
         }
         return result;
     }
@@ -78,24 +79,15 @@ public final class ObsidianAnnounce extends JavaPlugin {
             return true;
         }
 
-        if (args.length == 0) {
-            sender.sendMessage(Component.text("Usage: /announce <message>"));
-            return true;
-        }
-
         Component brand = gradient(titleText);
-        Component message = Component.text(String.join(" ", args));
+        Component message = Component.text("✨ Welcome to Obsidian SMP! ✨");
         Component chat = brand.append(Component.newline()).append(message);
         Title screenTitle = Title.title(brand, message, titleTimes);
 
-        int recipients = 0;
         for (Player player : Bukkit.getOnlinePlayers()) {
             player.sendMessage(chat);
             player.showTitle(screenTitle);
-            recipients++;
         }
-
-        sender.sendMessage(Component.text("Announcement sent to " + recipients + " player(s)."));
         return true;
     }
 }
