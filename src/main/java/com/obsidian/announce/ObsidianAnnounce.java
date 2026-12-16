@@ -86,13 +86,15 @@ public final class ObsidianAnnounce extends JavaPlugin {
                 .append(Component.newline())
                 .append(byline);
 
-        // The title is the brand; the subtitle carries the message first and byline second.
-        Component subtitle = message.append(Component.newline()).append(byline);
-        Title screenTitle = Title.title(brand, subtitle, titleTimes);
+        // Keep the custom message alone in the subtitle. Some Bedrock/Geyser
+        // clients collapse newline characters inside title components.
+        // Put the byline in the action bar so it remains visually separate.
+        Title screenTitle = Title.title(brand, message, titleTimes);
 
         for (Player player : Bukkit.getOnlinePlayers()) {
             player.sendMessage(chat);
             player.showTitle(screenTitle);
+            player.sendActionBar(byline);
         }
     }
 
