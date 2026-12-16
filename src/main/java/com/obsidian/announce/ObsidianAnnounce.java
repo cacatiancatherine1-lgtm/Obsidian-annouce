@@ -77,11 +77,7 @@ public final class ObsidianAnnounce extends JavaPlugin {
 
     private void broadcastAnnouncement(Player announcer, String announcementText) {
         Component brand = gradient("✦ OBSIDIAN SMP ✦");
-        Component leftLine = gradient("━━ ✦ ");
-        Component message = Component.text(announcementText, TextColor.color(0xFFFFFF))
-                .decorate(TextDecoration.BOLD);
-        Component rightLine = gradient(" ✦ ━━");
-        Component messageLine = leftLine.append(message).append(rightLine);
+        Component messageLine = Component.text(announcementText, TextColor.color(0xFFFFFF));
         Component byline = gradient("✦ by: " + announcer.getName() + " ✦");
 
         // Chat layout only: header, decorated announcement, byline, then
