@@ -3,9 +3,18 @@
  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
  <modelVersion>4.0.0</modelVersion>
- <groupId>com.obsidian</groupId><artifactId>obsidian-announce</artifactId><version>1.0.0</version><packaging>jar</packaging>
+ <groupId>com.obsidian</groupId><artifactId>obsidian-announce</artifactId><version>1.0.1</version><packaging>jar</packaging>
  <properties><maven.compiler.release>25</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
- <repositories><repository><id>leafmc</id><url>https://maven.leafmc.one/snapshots/</url></repository></repositories>
- <dependencies><dependency><groupId>cn.dreeam.leaf</groupId><artifactId>leaf-api</artifactId><version>26.3.local-SNAPSHOT</version><scope>provided</scope></dependency></dependencies>
- <build><finalName>ObsidianAnnounce-1.0.0</finalName><plugins><plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version><configuration><release>25</release></configuration></plugin></plugins></build>
+ <repositories>
+  <repository><id>papermc</id><url>https://repo.papermc.io/repository/maven-public/</url></repository>
+  <repository><id>minecraft-libraries</id><url>https://libraries.minecraft.net/</url></repository>
+  <repository><id>sonatype</id><url>https://oss.sonatype.org/content/repositories/snapshots/</url></repository>
+  <repository><id>leafmc</id><url>https://maven.leafmc.one/snapshots/</url></repository>
+ </repositories>
+ <dependencies>
+  <dependency><groupId>cn.dreeam.leaf</groupId><artifactId>leaf-api</artifactId><version>26.3.local-SNAPSHOT</version><scope>provided</scope></dependency>
+ </dependencies>
+ <build><finalName>ObsidianAnnounce-1.0.1</finalName><plugins>
+  <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version><configuration><release>25</release></configuration></plugin>
+ </plugins></build>
 </project>
