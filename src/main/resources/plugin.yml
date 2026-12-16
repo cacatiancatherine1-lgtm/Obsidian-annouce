@@ -10,7 +10,7 @@ softdepend:
 commands:
   announce:
     description: Broadcast an announcement to all online players.
-    usage: /announce <message>
+    usage: /announce
     permission: obsidian.announce
 permissions:
   obsidian.announce:
